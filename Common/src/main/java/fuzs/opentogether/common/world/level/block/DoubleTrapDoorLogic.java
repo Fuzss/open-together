@@ -2,7 +2,7 @@ package fuzs.opentogether.common.world.level.block;
 
 import fuzs.opentogether.common.config.ServerConfig;
 import fuzs.opentogether.common.config.SharedConfig;
-import fuzs.opentogether.common.init.ModRegistry;
+import fuzs.opentogether.common.init.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -55,7 +55,7 @@ public class DoubleTrapDoorLogic extends AbstractDoubleBlockLogic {
 
     @Override
     public boolean isValidDoubleBlock(BlockState blockState) {
-        return blockState.is(ModRegistry.DOUBLE_TRAPDOORS_BLOCK_TAG);
+        return blockState.is(ModTags.Blocks.DOUBLE_TRAPDOORS_BLOCK_TAG);
     }
 
     @Override
