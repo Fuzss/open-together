@@ -1,10 +1,12 @@
 package fuzs.opentogether.common.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import fuzs.opentogether.common.world.level.block.DoubleTrapDoorLogic;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -40,6 +42,13 @@ abstract class TrapdoorBlockMixin extends HorizontalDirectionalBlock {
         }
 
         return blockState;
+    }
+
+    @WrapWithCondition(method = "onExplosionHit",
+                       at = @At(value = "INVOKE",
+                                target = "Lnet/minecraft/world/level/block/TrapDoorBlock;toggle(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;)V"))
+    protected boolean onExplosionHit(TrapDoorBlock trapDoorBlock, BlockState blockState, Level level, BlockPos blockPos, @Nullable Player player) {
+        return player != null || DoubleTrapDoorLogic.INSTANCE.onExplosionHit(level, blockPos, blockState);
     }
 
     @ModifyReturnValue(method = "getStateForPlacement", at = @At("RETURN"))

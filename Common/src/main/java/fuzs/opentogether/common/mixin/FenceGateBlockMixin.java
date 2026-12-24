@@ -1,11 +1,15 @@
 package fuzs.opentogether.common.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import fuzs.opentogether.common.world.level.block.DoubleFenceGateLogic;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
@@ -18,6 +22,8 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+
+import java.util.function.BiConsumer;
 
 @Mixin(FenceGateBlock.class)
 abstract class FenceGateBlockMixin extends HorizontalDirectionalBlock {
@@ -40,6 +46,13 @@ abstract class FenceGateBlockMixin extends HorizontalDirectionalBlock {
         }
 
         return blockState;
+    }
+
+    @ModifyExpressionValue(method = "onExplosionHit",
+                           at = @At(value = "INVOKE",
+                                    target = "Lnet/minecraft/world/level/Explosion;canTriggerBlocks()Z"))
+    protected boolean onExplosionHit(boolean canTriggerBlocks, BlockState blockState, ServerLevel level, BlockPos blockPos, Explosion explosion, BiConsumer<ItemStack, BlockPos> onHit) {
+        return canTriggerBlocks && DoubleFenceGateLogic.INSTANCE.onExplosionHit(level, blockPos, blockState);
     }
 
     @ModifyReturnValue(method = "getStateForPlacement", at = @At("RETURN"))
