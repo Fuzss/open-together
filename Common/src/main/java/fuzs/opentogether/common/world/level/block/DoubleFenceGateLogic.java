@@ -25,7 +25,10 @@ public class DoubleFenceGateLogic extends AbstractDoubleBlockLogic {
 
     @Override
     public BlockState copyBlockState(BlockState blockState, BlockState neighborBlockState) {
-        return blockState.getBlock().withPropertiesOf(neighborBlockState);
+        // We want all fence gates to open the same way.
+        // A fence gate changes its facing property when opened even in vanilla, so this more or less adapts that.
+        return super.copyBlockState(blockState, neighborBlockState)
+                .setValue(FenceGateBlock.FACING, neighborBlockState.getValue(FenceGateBlock.FACING));
     }
 
     @Override
