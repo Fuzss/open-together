@@ -51,19 +51,7 @@ abstract class DoorBlockMixin extends Block {
                        at = @At(value = "INVOKE",
                                 target = "Lnet/minecraft/world/level/block/DoorBlock;setOpen(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Z)V"))
     protected boolean onExplosionHit(DoorBlock doorBlock, Entity entity, Level level, BlockState blockState, BlockPos blockPos, boolean isOpen) {
-        // The wind charge will trigger multiple block parts of the door, leading to block state update chaos in #updateShape.
-        // To prevent that, vanilla limits the interaction to the lower door half. We limit it even further to the left door side for double doors.
-        if (blockState.getValue(HINGE) == DoorHingeSide.LEFT) {
-            return true;
-        } else {
-            return DoubleDoorLogic.INSTANCE.getValidDoubleNeighbors(level,
-                    blockPos,
-                    blockState,
-                    (Level levelX, BlockPos neighborBlockPos) -> {
-                        return true;
-                    },
-                    true).isEmpty();
-        }
+        return DoubleDoorLogic.INSTANCE.onExplosionHit(level, blockPos, blockState);
     }
 
     @ModifyReturnValue(method = "getStateForPlacement", at = @At("RETURN"))

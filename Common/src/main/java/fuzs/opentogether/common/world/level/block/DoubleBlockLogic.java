@@ -78,6 +78,14 @@ public interface DoubleBlockLogic {
         return !this.getValidDoubleNeighbors(level, blockPos, blockState, Level::hasNeighborSignal, true).isEmpty();
     }
 
+    default boolean onExplosionHit(Level level, BlockPos blockPos, BlockState blockState) {
+        // A wind charge will trigger multiple block parts of the door, leading to block state update chaos in #updateShape.
+        // To prevent that, we limit the interaction to one single primary block. Vanilla limits the interaction to the lower door half.
+        return this.getValidDoubleNeighbors(level, blockPos, blockState, (Level levelX, BlockPos neighborBlockPos) -> {
+            return neighborBlockPos.compareTo(blockPos) < 0;
+        }, true).isEmpty();
+    }
+
     void forBlockNeighbors(BlockState blockState, Predicate<BlockPos> predicate);
 
     default Direction.@Nullable Axis chooseAxis(BlockState blockState, BlockPos blockPos) {
