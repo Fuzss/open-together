@@ -40,7 +40,10 @@ public interface DoubleBlockLogic {
         return null;
     }
 
-    BlockState copyBlockState(BlockState blockState, BlockState neighborBlockState);
+    default BlockState copyBlockState(BlockState blockState, BlockState neighborBlockState) {
+        return blockState.setValue(BlockStateProperties.OPEN, neighborBlockState.getValue(BlockStateProperties.OPEN))
+                .setValue(BlockStateProperties.POWERED, neighborBlockState.getValue(BlockStateProperties.POWERED));
+    }
 
     default @Nullable BlockState getStateForPlacement(Level level, BlockPos blockPos, BlockState blockState) {
         if (!blockState.getValue(BlockStateProperties.POWERED) && !blockState.getValue(BlockStateProperties.OPEN)) {
