@@ -26,13 +26,6 @@ public class DoubleTrapDoorLogic extends AbstractDoubleBlockLogic {
     }
 
     @Override
-    public BlockState copyBlockState(BlockState blockState, BlockState neighborBlockState) {
-        return blockState.getBlock()
-                .withPropertiesOf(neighborBlockState)
-                .setValue(TrapDoorBlock.FACING, blockState.getValue(TrapDoorBlock.FACING));
-    }
-
-    @Override
     public Direction.Axis chooseAxis(BlockState blockState, BlockPos blockPos) {
         Direction direction = blockState.getValue(TrapDoorBlock.FACING);
         return direction.getAxis().choose(blockPos.getX(), blockPos.getY(), blockPos.getZ()) != 0 ?

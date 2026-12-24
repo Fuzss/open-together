@@ -25,13 +25,6 @@ public class DoubleDoorLogic implements DoubleBlockLogic {
     }
 
     @Override
-    public BlockState copyBlockState(BlockState blockState, BlockState neighborBlockState) {
-        return blockState.getBlock()
-                .withPropertiesOf(neighborBlockState)
-                .setValue(DoorBlock.HINGE, blockState.getValue(DoorBlock.HINGE));
-    }
-
-    @Override
     public boolean hasAnyNeighborSignal(Level level, BlockPos blockPos, BlockState blockState) {
         if (DoubleBlockLogic.super.hasAnyNeighborSignal(level, blockPos, blockState)) {
             return true;
